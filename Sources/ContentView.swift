@@ -23,6 +23,7 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     demoStrip
+                    envStrip
                     header
                     statsRow
                     moduleCard
@@ -68,6 +69,33 @@ struct ContentView: View {
     }
 
     // MARK: - 顶部
+
+    /// 环境标识（不带具体游戏名）
+    private var envStrip: some View {
+        HStack(spacing: 8) {
+            envChip(icon: "cpu", text: "运行环境 · 通用内核")
+            envChip(icon: "app.badge.checkmark", text: "目标应用 · 通用模式")
+        }
+    }
+
+    private func envChip(icon: String, text: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: icon).font(.system(size: 10))
+            Text(text).font(.system(size: 11, weight: .medium))
+        }
+        .foregroundColor(.white.opacity(0.62))
+        .padding(.horizontal, 9)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 8)
+                .fill(Color.white.opacity(0.05))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(Color.white.opacity(0.07), lineWidth: 1)
+        )
+    }
 
     private var demoStrip: some View {
         HStack(spacing: 6) {
