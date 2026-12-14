@@ -11,6 +11,9 @@ struct ActivationView: View {
         "XB-2026-0005"
     ]
 
+    /// 授权有效期
+    private let expireDate = "2099-12-30"
+
     @State private var input: String = ""
     @State private var message: String = "未激活的设备无法进入主界面"
     @State private var isError: Bool = false
@@ -49,6 +52,21 @@ struct ActivationView: View {
                     .font(.system(size: 12))
                     .foregroundColor(.gray)
                     .padding(.top, 6)
+
+                HStack(spacing: 6) {
+                    Image(systemName: "clock.badge.checkmark")
+                        .font(.system(size: 10.5))
+                    Text("有效期至 \(expireDate)")
+                        .font(.system(size: 11.5, weight: .medium))
+                }
+                .foregroundColor(Color(red: 0.24, green: 0.9, blue: 0.66).opacity(0.9))
+                .padding(.top, 8)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color(red: 0.24, green: 0.9, blue: 0.66).opacity(0.1))
+                )
 
                 TextField("XB-XXXX-XXXX", text: $input)
                     .textInputAutocapitalization(.characters)

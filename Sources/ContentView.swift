@@ -12,7 +12,7 @@ struct ContentView: View {
     @State private var running = false
     @State private var fps = "--"
     @State private var ping = "--"
-    @State private var showIntro = true
+    @State private var showIntro = false
 
     private let ticker = Timer.publish(every: 1.6, on: .main, in: .common).autoconnect()
 
@@ -280,7 +280,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("小冰内核")
                     .font(.system(size: 16, weight: .semibold))
-                Text("欢迎回来，内核已加载完成，可以开始使用了。")
+                Text("内核已加载完成，配置已同步，可以开始使用了。")
                     .font(.system(size: 13))
                     .foregroundColor(.secondary)
                 Group {
