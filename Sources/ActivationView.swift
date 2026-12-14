@@ -34,8 +34,8 @@ struct ActivationView: View {
                                          startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 58, height: 58)
                     .overlay(
-                        Text("G")
-                            .font(.system(size: 26, weight: .heavy))
+                        Text("XB")
+                            .font(.system(size: 21, weight: .heavy))
                             .foregroundColor(Color(red: 0.02, green: 0.07, blue: 0.05))
                     )
                     .shadow(color: Color.green.opacity(0.3), radius: 18, y: 8)
